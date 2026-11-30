@@ -1,0 +1,14 @@
+name: timeslew
+
+services:
+  api:
+    build: ./backend
+    ports: ["12400:12400"]
+    environment:
+      TIMESLEW_DB: /data/timeslew.db
+    volumes:
+      - ./data:/data
+  web:
+    build: ./frontend
+    ports: ["7400:80"]
+    depends_on: [api]

@@ -1,0 +1,204 @@
+:root {
+  --bg: #ece7df;
+  --bg-wash: #f6f1e8;
+  --ink: #1f1a14;
+  --muted: #6b6258;
+  --card: #fffdf8;
+  --line: #d4c9b8;
+  --copper: #b65a2a;
+  --copper-deep: #8a3f18;
+  --forest: #2f4a3c;
+  --warn: #a33a2c;
+  --ok: #2f4a3c;
+  --busy: #8a5a12;
+  --shadow: 0 10px 28px rgba(31, 26, 20, 0.08);
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.55), transparent 28%),
+    repeating-linear-gradient(
+      -12deg,
+      transparent 0 18px,
+      rgba(182, 90, 42, 0.03) 18px 19px
+    ),
+    radial-gradient(900px 420px at 100% 0%, rgba(182, 90, 42, 0.12), transparent 55%),
+    linear-gradient(165deg, var(--bg-wash), var(--bg) 48%, #e2d8c8);
+}
+.shell {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.masthead {
+  padding: 1.1rem 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.78);
+  backdrop-filter: blur(8px);
+}
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 1.5rem;
+}
+.brand {
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  color: var(--ink);
+}
+.brand-en {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--copper);
+  font-size: 0.82rem;
+  margin-top: 0.25rem;
+}
+.tagline {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.top-nav {
+  display: flex;
+  gap: 0.15rem;
+  overflow-x: auto;
+  margin-top: 1rem;
+  padding-bottom: 0;
+}
+.top-nav a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 0.7rem 0.85rem 0.75rem;
+  border-bottom: 2px solid transparent;
+}
+.top-nav a.on {
+  color: var(--copper-deep);
+  border-bottom-color: var(--copper);
+  font-weight: 700;
+}
+.pane {
+  padding: 1.25rem 1.4rem 2rem;
+}
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+.lead {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  max-width: 40rem;
+}
+.grid {
+  display: grid;
+  gap: 0.95rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.95rem 1rem;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.02rem;
+  color: var(--forest);
+}
+.mono { font-family: "JetBrains Mono", monospace; font-size: 0.84rem; }
+.muted { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; align-items: center; }
+button, .btn {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 0.42rem 0.72rem;
+  font: inherit;
+  cursor: pointer;
+}
+button.primary {
+  background: var(--copper);
+  border-color: var(--copper);
+  color: #fff8f0;
+  font-weight: 700;
+}
+button.warn {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.err {
+  margin-top: 0.75rem;
+  color: var(--warn);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+}
+.badge {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.badge.ok { color: var(--ok); border-color: #9bb5a6; background: #eef5f0; }
+.badge.busy { color: var(--busy); border-color: #d4b27a; background: #f8efd9; }
+.badge.warn { color: var(--warn); border-color: #d9a39a; background: #f8ebe8; }
+.metric {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.metric-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th { color: var(--muted); font-weight: 600; }
+select, input {
+  background: #fffdf8;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+}
+.empty {
+  padding: 1rem 0.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+@media (max-width: 720px) {
+  .stat-row { grid-template-columns: 1fr; }
+}
