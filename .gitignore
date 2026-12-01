@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地运行库与数据
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Node / 前端构建
+node_modules/
+dist/
+npm-debug.log*

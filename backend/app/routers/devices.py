@@ -57,5 +57,13 @@ def retire_device(device_id: int):
         ).fetchone()["c"]
         if open_n:
             raise HTTPException(409, "有在途校时单，拒绝退役")
+        # 退役是独立形态：外键约束下先在同一事务内清掉引用行，再删设备，
+        # 任一步失败整体回滚，不会留下「设备没了但单据还指着它」的半截状态。
+        conn.execute("DELETE FROM slew_runs WHERE ticket_id IN (SELECT id FROM sync_tickets WHERE device_id=?)", (device_id,))
+        conn.execute("DELETE FROM step_runs WHERE ticket_id IN (SELECT id FROM sync_tickets WHERE device_id=?)", (device_id,))
+        conn.execute("DELETE FROM write_stamps WHERE device_id=?", (device_id,))
+        conn.execute("DELETE FROM drift_rows WHERE device_id=?", (device_id,))
+        conn.execute("DELETE FROM align_bucket WHERE kind='设备' AND ref_id=?", (device_id,))
+        conn.execute("DELETE FROM sync_tickets WHERE device_id=?", (device_id,))
         conn.execute("DELETE FROM devices WHERE id=?", (device_id,))
         return {"结果": "已退役", "设备": row["name"]}

@@ -43,6 +43,7 @@ export default function Align() {
   const tickets = data.校时单 || [];
   const stamps = data.写戳 || [];
   const drifts = data.漂移 || [];
+  const reopenAudits = (data.投影桶 || []).filter((b) => b.kind === "再开审计");
 
   return (
     <div>
@@ -150,6 +151,8 @@ export default function Align() {
                   <th>单号</th>
                   <th>模式</th>
                   <th>目标</th>
+                  <th>真源口径</th>
+                  <th>续拧</th>
                   <th>状态</th>
                 </tr>
               </thead>
@@ -160,10 +163,42 @@ export default function Align() {
                     <td>{t.mode}</td>
                     <td className="mono">{t.target_ms}</td>
                     <td>
+                      <span className={t.target_basis === "对齐旧单" ? "badge busy" : "badge ok"}>
+                        {t.target_basis}
+                      </span>
+                    </td>
+                    <td>{t.parent_ticket_id ? `#${t.parent_ticket_id}` : "—"}</td>
+                    <td>
                       <span className={t.status === "在途" ? "badge busy" : t.status === "已收口" ? "badge ok" : "badge"}>
                         {t.status}
                       </span>
                     </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+
+        <div className="card">
+          <h2>再开审计（新单 target 真源）</h2>
+          {reopenAudits.length === 0 ? (
+            <div className="empty">暂无再开记录</div>
+          ) : (
+            <table>
+              <thead>
+                <tr>
+                  <th>新单</th>
+                  <th>真源投影（新单目标 / 旧单目标 / 开单现读）</th>
+                  <th>时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reopenAudits.slice(0, 10).map((b) => (
+                  <tr key={b.id}>
+                    <td className="mono">#{b.ref_id}</td>
+                    <td className="mono" style={{ fontSize: "0.72rem" }}>{b.projection}</td>
+                    <td className="mono">{b.at}</td>
                   </tr>
                 ))}
               </tbody>
